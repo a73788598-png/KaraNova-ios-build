@@ -38,6 +38,14 @@ jobs:
       - name: Install MAUI workload (iOS)
         run: dotnet workload install maui-ios
 
+      - name: Build native stub (_RegisterCustomOps)
+        working-directory: src/KaraokeApp/Platforms/iOS/native
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          xcrun clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 -c RegisterCustomOps.c -o stub.o
+          ar rcs libstub.a stub.o
+          ls -l libstub.a
+
       - name: Restore + build (unsigned)
         working-directory: src
         run: >
