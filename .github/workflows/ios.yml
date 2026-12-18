@@ -39,7 +39,7 @@ jobs:
           dotnet --version
 
       - name: Install MAUI workload (iOS)
-        run: dotnet workload install maui-ios
+        run: dotnet workload install maui-ios --version 11.0.101.1
 
       - name: Build native stub (_RegisterCustomOps)
         working-directory: src/KaraokeApp/Platforms/iOS/native
